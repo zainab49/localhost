@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>localhost-rs</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 800px; margin: 60px auto; padding: 0 20px; }
+        h1   { color: #2d3748; }
+        a    { color: #3182ce; }
+        code { background: #edf2f7; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+        pre  { background: #1a202c; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>localhost-rs is running</h1>
+    <p>Your HTTP/1.1 server written in Rust is working correctly.</p>
+
+    <h2>Test endpoints</h2>
+    <ul>
+        <li><a href="/">/ — this page</a></li>
+        <li><a href="/files/">/files/ — directory listing</a></li>
+        <li><a href="/upload/">/upload/ — uploaded files</a></li>
+        <li><a href="/cgi-bin/hello.py">/cgi-bin/hello.py — Python CGI</a></li>
+        <li><a href="/old">/old — redirect to /</a></li>
+        <li><a href="/missing">/missing — 404 page</a></li>
+    </ul>
+
+    <h2>Upload a file (POST)</h2>
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button type="submit">Upload</button>
+    </form>
+
+    <h2>Server features</h2>
+    <ul>
+        <li>Single process, single thread (epoll-driven)</li>
+        <li>HTTP/1.1 keep-alive</li>
+        <li>Chunked transfer encoding</li>
+        <li>Virtual hosting (Host header)</li>
+        <li>CGI (Python)</li>
+        <li>File uploads (POST)</li>
+        <li>File deletion (DELETE)</li>
+        <li>Cookies &amp; sessions</li>
+        <li>Directory listing</li>
+        <li>Connection timeouts (30 s)</li>
+    </ul>
+</body>
+</html>
