@@ -377,17 +377,24 @@ fn build_directory_listing(dir: &Path) -> Vec<u8> {
     let dir_str = dir.to_string_lossy();
     let mut html = format!(
         "<!DOCTYPE html>\n\
-         <html>\n\
-         <head><title>Index of {}</title></head>\n\
+         <html lang=\"en\">\n\
+         <head>\n\
+         <meta charset=\"UTF-8\">\n\
+         <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\
+         <title>Index of {0}</title>\n\
+         <link rel=\"stylesheet\" href=\"/style.css\">\n\
+         </head>\n\
          <body>\n\
-         <h1>Index of {}</h1>\n\
-         <hr>\n\
-         <pre>\n",
-        dir_str, dir_str
+         <div class=\"wrap\">\n\
+         <div class=\"hero\"><span class=\"badge\">📁</span>\
+         <span class=\"status-pill\"><span class=\"dot\"></span> Directory</span></div>\n\
+         <h1>Index of {0}</h1>\n\
+         <ul class=\"dir-list\">\n",
+        dir_str
     );
 
     // Parent link
-    html.push_str("<a href=\"../\">../</a>\n");
+    html.push_str("<li><a href=\"../\"><span class=\"ico\">↰</span>../</a></li>\n");
 
     if let Ok(entries) = fs::read_dir(dir) {
         let mut names: Vec<_> = entries
@@ -402,14 +409,24 @@ fn build_directory_listing(dir: &Path) -> Vec<u8> {
 
         for (name, is_dir) in names {
             if is_dir {
-                html.push_str(&format!("<a href=\"{}/\">{}/</a>\n", name, name));
+                html.push_str(&format!(
+                    "<li><a href=\"{0}/\"><span class=\"ico\">📁</span>{0}/</a></li>\n",
+                    name
+                ));
             } else {
-                html.push_str(&format!("<a href=\"{}\">{}</a>\n", name, name));
+                html.push_str(&format!(
+                    "<li><a href=\"{0}\"><span class=\"ico\">📄</span>{0}</a></li>\n",
+                    name
+                ));
             }
         }
     }
 
-    html.push_str("</pre>\n<hr>\n</body>\n</html>\n");
+    html.push_str(
+        "</ul>\n\
+         <div class=\"footer\"><span>localhost-rs</span><span>directory listing</span></div>\n\
+         </div>\n</body>\n</html>\n",
+    );
     html.into_bytes()
 }
 

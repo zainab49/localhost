@@ -28,18 +28,18 @@ print(f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CGI Hello</title>
-  <style>
-    body {{ font-family: system-ui, sans-serif; max-width: 700px; margin: 60px auto; padding: 0 20px; }}
-    table {{ border-collapse: collapse; width: 100%; }}
-    th, td {{ border: 1px solid #e2e8f0; padding: 8px 12px; text-align: left; }}
-    th {{ background: #edf2f7; }}
-    code {{ background: #edf2f7; padding: 2px 6px; border-radius: 4px; }}
-  </style>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<h1>CGI Script — Python 3</h1>
-<p>Executed at: <code>{datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC')}</code></p>
+<div class="wrap">
+<div class="hero">
+  <span class="badge">🐍</span>
+  <span class="status-pill"><span class="dot"></span> CGI executed</span>
+</div>
+<h1>Python 3 CGI</h1>
+<p class="lead">Executed at <code>{datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC')}</code></p>
 
 <h2>Request Info</h2>
 <table>
@@ -60,9 +60,17 @@ print(f"""<!DOCTYPE html>
 {'<h2>POST body</h2><pre>' + body + '</pre>' if body else ''}
 
 <h2>Test POST</h2>
-<form method="POST" action="/cgi-bin/hello.py">
-  <input type="text" name="msg" placeholder="Type something…" style="padding:6px;width:300px">
-  <button type="submit" style="padding:6px 12px">Send</button>
+<div class="card">
+<form class="upload" method="POST" action="/cgi-bin/hello.py">
+  <input type="text" name="msg" placeholder="Type something…">
+  <button type="submit">Send</button>
 </form>
+</div>
+
+<div class="footer">
+  <span>localhost-rs · CGI</span>
+  <span>Python 3</span>
+</div>
+</div>
 </body>
 </html>""")
