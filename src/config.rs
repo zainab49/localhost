@@ -37,6 +37,8 @@ pub struct ServerConfig {
     pub server_names: Vec<String>,
     pub error_pages: HashMap<u16, String>,
     pub max_body_size: usize,
+    /// Idle connection timeout in seconds.
+    pub timeout: u64,
     pub routes: Vec<Route>,
 }
 
@@ -48,6 +50,7 @@ impl Default for ServerConfig {
             server_names: Vec::new(),
             error_pages: HashMap::new(),
             max_body_size: 10 * 1024 * 1024, // 10 MB
+            timeout: 30,
             routes: Vec::new(),
         }
     }
@@ -187,6 +190,16 @@ fn parse_server_block(tokens: &[String], mut pos: usize) -> Result<(ServerConfig
                     return Err("Missing value after 'client_max_body_size'".to_string());
                 }
                 cfg.max_body_size = parse_size(&tokens[pos])?;
+                pos += 1;
+            }
+            "timeout" => {
+                pos += 1;
+                if pos >= tokens.len() {
+                    return Err("Missing value after 'timeout'".to_string());
+                }
+                cfg.timeout = tokens[pos]
+                    .parse()
+                    .map_err(|_| format!("Invalid timeout: '{}'", tokens[pos]))?;
                 pos += 1;
             }
             "location" => {

@@ -224,7 +224,7 @@ fn handle_post(
     }
     match fs::write(path, &req.body) {
         Ok(_) => {
-            let mut resp = Response::new(201);
+            let mut resp = Response::new(200);
             resp.headers.insert("Content-Length".to_string(), "0".to_string());
             resp.headers.insert("Set-Cookie".to_string(), set_cookie);
             HandlerResult::Response(resp, keep_alive)
@@ -268,7 +268,7 @@ fn handle_upload(
     match fs::write(&dest, &req.body) {
         Ok(_) => {
             let body = format!("Uploaded: {}", safe_name).into_bytes();
-            let mut resp = Response::new(201).with_body(body, "text/plain");
+            let mut resp = Response::new(200).with_body(body, "text/plain");
             resp.headers.insert("Set-Cookie".to_string(), set_cookie);
             HandlerResult::Response(resp, keep_alive)
         }
@@ -293,7 +293,7 @@ fn handle_delete(
     };
     match remove_result {
         Ok(_) => {
-            let mut resp = Response::new(204);
+            let mut resp = Response::new(200).with_body(b"Deleted".to_vec(), "text/plain");
             resp.headers.insert("Set-Cookie".to_string(), set_cookie);
             HandlerResult::Response(resp, keep_alive)
         }
